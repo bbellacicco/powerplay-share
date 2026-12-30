@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo | Powerplay Windsor</title>
+<meta name="robots" content="noindex">
+<style>
+  /* Photo for a blog post, with its credit (Dec. 30, 2026).
+     Use: embed.html?i=<picture in this folder>&c=<photographer>&s=<sponsor logo in this folder, optional>&sn=<sponsor name> */
+  html, body { margin: 0; height: 100%; background: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* fills whatever height the Wix box is: the whole photo shows, with a soft blur of it filling any gap (phones and computers) */
+  figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
+  .ph { position: relative; flex: 1; min-height: 0; border-radius: 8px; overflow: hidden; background: #0b1a33; }
+  .bg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(18px) brightness(.6); }
+  .ph img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+  figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px 0; color: #5b6478; font-size: 13px; }
+  .cr b { color: #0b1a33; font-weight: 700; }
+  .sp { display: flex; align-items: center; gap: 8px; color: #5b6478; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; }
+  .sp img { height: 30px; width: auto; }
+  .sp[hidden] { display: none; }
+  @media (max-width: 420px) { figcaption { font-size: 12px; } .sp img { height: 24px; } .sp span { display: none; } }
+</style></head>
+<body>
+<figure>
+  <div class="ph"><div class="bg" id="bg"></div><img id="pic" alt=""></div>
+  <figcaption><span class="cr" id="cr"></span><span class="sp" id="sp" hidden><span>Presented by</span><img id="slogo" alt=""></span></figcaption>
+</figure>
+<script>
+  var q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i); };
+  var safe = function (x) { return (x || '').replace(/[^\w.\-]/g, ''); };   // files in this folder only
+  if (q.get('i')) { $('pic').src = safe(q.get('i')); $('bg').style.backgroundImage = 'url("' + safe(q.get('i')) + '")'; }
+  $('pic').alt = q.get('a') || '';
+  if (q.get('c')) $('cr').innerHTML = 'Photo: <b></b>', $('cr').querySelector('b').textContent = q.get('c');
+  if (q.get('s')) { $('slogo').src = safe(q.get('s')); $('slogo').alt = q.get('sn') || 'Sponsor'; $('sp').hidden = false; }
+  // tell Wix how tall this is, in case the box can follow it
+  var tell = function () { try { parent.postMessage({ pp: 'height', h: document.body.scrollHeight }, '*'); } catch (e) {} };
+  $('pic').onload = tell; window.onresize = tell;
+</script>
+</body></html>
