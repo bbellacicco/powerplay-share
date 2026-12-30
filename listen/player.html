@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen | Powerplay Windsor</title>
+<meta name="robots" content="noindex">
+<style>
+  /* Powerplay audio player for blog posts (Dec. 30, 2026).
+     Use: player.html?f=<audio file in this folder>&t=<title>&s=<line under it>&logo=lancers (optional) */
+  html, body { margin: 0; background: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  .pl { box-sizing: border-box; display: flex; align-items: center; gap: 14px; height: 100vh; min-height: 96px; max-height: 140px;
+        padding: 12px 16px; background: #0b1a33; border-left: 5px solid #e8b021; border-radius: 10px; color: #fff; }
+  .logo { width: 54px; height: 54px; flex: none; object-fit: contain; }
+  .go { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 0; background: #e8b021; color: #0b1a33; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; padding: 0; }
+  .go svg { width: 24px; height: 24px; fill: #0b1a33; }
+  .mid { flex: 1; min-width: 0; }
+  .t { font-weight: 800; font-size: 16px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s { color: #e8b021; font-size: 13px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 6px; border-radius: 3px; background: #2a3b5c; outline: none; cursor: pointer;
+        background-image: linear-gradient(#e8b021, #e8b021); background-repeat: no-repeat; background-size: 0% 100%; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+  .tm { flex: none; font-size: 12px; color: #c9d3e6; font-variant-numeric: tabular-nums; }
+  .skip { flex: none; background: none; border: 1px solid #3a4d72; color: #fff; border-radius: 14px; font-size: 11px; font-weight: 700; padding: 4px 8px; cursor: pointer; }
+  @media (max-width: 420px) {
+    .pl { gap: 10px; padding: 10px 12px; } .logo { width: 40px; height: 40px; } .go { width: 46px; height: 46px; }
+    .t { font-size: 14px; } .s { font-size: 12px; } .skip { display: none; }
+  }
+  @media (max-width: 300px) { .logo { display: none; } }
+</style></head>
+<body>
+<div class="pl">
+  <img class="logo" id="logo" src="pp-icon.png" alt="Powerplay Windsor">
+  <button class="go" id="go" type="button" aria-label="Play"><svg id="ic" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="mid">
+    <div class="t" id="t">Listen</div>
+    <div class="s" id="s">Powerplay Windsor</div>
+    <div class="bar">
+      <button class="skip" id="back" type="button" aria-label="Back 15 seconds">-15</button>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+      <button class="skip" id="fwd" type="button" aria-label="Ahead 15 seconds">+15</button>
+      <span class="tm" id="tm">0:00 / 0:00</span>
+    </div>
+  </div>
+</div>
+<audio id="au" preload="metadata"></audio>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i); };
+  var f = (q.get('f') || '').replace(/[^\w.\-]/g, '');   // a file in this folder only
+  var au = $('au'); if (f) au.src = f;
+  if (q.get('t')) $('t').textContent = q.get('t');
+  if (q.get('s')) $('s').textContent = q.get('s');
+  if (q.get('logo') === 'lancers') { $('logo').src = 'lancers-logo.png'; $('logo').alt = 'Windsor Lancers'; }
+  var PLAY = '<path d="M7 4v16l13-8z"/>', PAUSE = '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
+  var mm = function (x) { x = Math.max(0, Math.floor(x || 0)); var h = Math.floor(x / 3600), m = Math.floor(x / 60) % 60, s = x % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; };
+  var dragging = false;
+  var show = function () {
+    var d = au.duration || 0, p = d ? au.currentTime / d : 0;
+    if (!dragging) $('seek').value = Math.round(p * 1000);
+    $('seek').style.backgroundSize = (p * 100) + '% 100%';
+    $('tm').textContent = mm(au.currentTime) + ' / ' + mm(d);
+  };
+  $('go').onclick = function () { if (au.paused) au.play(); else au.pause(); };
+  au.onplay = function () { $('ic').innerHTML = PAUSE; $('go').setAttribute('aria-label', 'Pause'); };
+  au.onpause = au.onended = function () { $('ic').innerHTML = PLAY; $('go').setAttribute('aria-label', 'Play'); };
+  au.ontimeupdate = au.onloadedmetadata = au.ondurationchange = show;
+  $('seek').oninput = function () { dragging = true; var d = au.duration || 0; $('seek').style.backgroundSize = (this.value / 10) + '% 100%'; $('tm').textContent = mm(d * this.value / 1000) + ' / ' + mm(d); };
+  $('seek').onchange = function () { dragging = false; if (au.duration) au.currentTime = au.duration * this.value / 1000; };
+  $('back').onclick = function () { au.currentTime = Math.max(0, au.currentTime - 15); };
+  $('fwd').onclick = function () { au.currentTime = Math.min(au.duration || 0, au.currentTime + 15); };
+})();
+</script>
+</body></html>
