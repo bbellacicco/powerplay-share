@@ -65,8 +65,9 @@
   if (q.get('s')) $('s').textContent = q.get('s');
   if (q.get('logo') === 'lancers') { $('logo').src = 'lancers-logo.png'; $('logo').alt = 'Windsor Lancers'; }
   // Share: the blog post's own address (only a powerplaywindsor.com one)
-  var u = q.get('u') || '';
-  if (/^https:\/\/(www\.)?powerplaywindsor\.com\//.test(u)) {
+  // p= the episode's own listen page (share.powerplaywindsor.com/listen/...) wins over u= the blog post
+  var u = q.get('p') || q.get('u') || '';
+  if (/^https:\/\/((www|share)\.)?powerplaywindsor\.com\//.test(u)) {
     $('sh').hidden = false;
     var flash = function (t) { var m = $('msg'); m.textContent = t; m.style.display = 'block'; setTimeout(function () { m.style.display = 'none'; }, 1800); };
     var fb = function () { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u), '_blank', 'noopener'); };

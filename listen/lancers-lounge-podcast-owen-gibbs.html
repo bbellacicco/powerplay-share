@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lancers Lounge Podcast with host Owen Gibbs | Powerplay Windsor</title>
+<meta name="description" content="Listen to the latest Lancers Lounge Podcast with host Owen Gibbs on Powerplay Windsor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Powerplay Windsor">
+<meta property="og:title" content="Lancers Lounge Podcast with host Owen Gibbs">
+<meta property="og:description" content="Listen to the latest episode on Powerplay Windsor.">
+<meta property="og:image" content="https://share.powerplaywindsor.com/listen/lancers-lounge-podcast-owen-gibbs-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://share.powerplaywindsor.com/listen/lancers-lounge-podcast-owen-gibbs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lancers Lounge Podcast with host Owen Gibbs">
+<meta name="twitter:image" content="https://share.powerplaywindsor.com/listen/lancers-lounge-podcast-owen-gibbs-share.jpg">
+<style>
+  /* EPISODE SETTINGS: guest name and the blog post's address (leave POST blank until it's published) */
+  html, body { margin: 0; background: #0b1a33; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 16px 40px; box-sizing: border-box; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .top img { height: 46px; }
+  .home { color: #e8b021; font-weight: 800; font-size: 13px; text-decoration: none; text-transform: uppercase; letter-spacing: .05em; }
+  .art { width: 100%; border-radius: 10px; display: block; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 18px 0 4px; }
+  .sub { color: #e8b021; font-weight: 700; margin: 0 0 16px; }
+  iframe { width: 100%; height: 120px; border: 0; display: block; }
+  .read { display: inline-block; margin-top: 18px; background: #e8b021; color: #0b1a33; font-weight: 800; padding: 10px 16px; border-radius: 6px; text-decoration: none; }
+  .read[hidden] { display: none; }
+  @media (max-width: 420px) { h1 { font-size: 21px; } }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="https://www.powerplaywindsor.com/"><img src="pp-icon.png" alt="Powerplay Windsor"></a><a class="home" href="https://www.powerplaywindsor.com/">More on PowerplayWindsor.com &#8250;</a></div>
+  <img class="art" src="lancers-lounge-podcast-owen-gibbs-share.jpg" alt="Lancers Lounge Podcast">
+  <h1 id="h">Lancers Lounge Podcast</h1>
+  <p class="sub" id="sub">Host Owen Gibbs</p>
+  <iframe id="pl" title="Listen" allow="web-share; clipboard-write"></iframe>
+  <a class="read" id="read" hidden>Read the story &#8250;</a>
+</div>
+<script>
+  var GUEST = '';   // e.g. 'Jane Smith'
+  var POST = '';    // e.g. 'https://www.powerplaywindsor.com/post/...'
+  var ME = 'https://share.powerplaywindsor.com/listen/lancers-lounge-podcast-owen-gibbs';
+  var sub = 'Host Owen Gibbs' + (GUEST ? ' with ' + GUEST : '');
+  document.getElementById('sub').textContent = sub;
+  document.getElementById('pl').src = 'player.html?f=lancers-lounge-podcast-owen-gibbs.m4a&t=' + encodeURIComponent('Lancers Lounge Podcast') +
+    '&s=' + encodeURIComponent(sub) + '&logo=lancers&p=' + encodeURIComponent(ME);
+  if (/^https:\/\/(www\.)?powerplaywindsor\.com\//.test(POST)) { var r = document.getElementById('read'); r.href = POST; r.hidden = false; }
+</script>
+</body></html>
